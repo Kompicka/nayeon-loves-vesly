@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Na-yeon ♥ Vesly</title>
+<style>
+  :root { --rose: #ff5e8a; --deep: #d81b60; --blush: #ffe3ec; --ink: #5a1030; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    background: linear-gradient(160deg, #ffd6e4 0%, #ffe9f1 45%, #ffd0de 100%);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 48px 20px 80px;
+  }
+  .script { font-family: "Brush Script MT", "Segoe Script", cursive; }
+  h1 {
+    font-size: clamp(44px, 10vw, 110px); margin: 20px 0 0; line-height: 1.05;
+    color: var(--deep); text-wrap: balance;
+    text-shadow: 0 2px 0 #fff, 0 6px 24px rgba(216,27,96,0.25);
+  }
+  .from { font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; color: #b04a6e; }
+  .heartline { font-size: clamp(24px, 5vw, 40px); margin: 14px 0; letter-spacing: 0.2em; }
+  .letter {
+    background: rgba(255,255,255,0.82); border: 2px solid #ffb7cd; border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(216,27,96,0.16);
+    max-width: 560px; padding: 34px 36px; margin-top: 26px;
+    font-size: 19px; line-height: 1.75;
+  }
+  .letter .sig { font-size: 34px; color: var(--deep); margin-top: 18px; }
+  .question { margin-top: 44px; }
+  .question h2 { font-size: clamp(26px, 5vw, 40px); color: var(--deep); margin: 0 0 22px; }
+  .btnRow { position: relative; display: inline-flex; gap: 22px; align-items: center; min-width: 300px; min-height: 70px; justify-content: center; }
+  button {
+    font-family: inherit; font-size: 22px; border-radius: 999px; cursor: pointer;
+    padding: 14px 42px; border: none; transition: transform 0.12s ease;
+  }
+  #yes { background: var(--deep); color: #fff; box-shadow: 0 8px 24px rgba(216,27,96,0.4); }
+  #yes:hover { transform: scale(1.12); }
+  #no { background: #fff; color: #b04a6e; border: 2px solid #ffb7cd; position: relative; }
+  #answer { margin-top: 24px; font-size: 26px; color: var(--deep); min-height: 40px; }
+  .floater { position: fixed; bottom: -60px; user-select: none; pointer-events: none; animation: rise linear forwards; z-index: 0; }
+  @keyframes rise { to { transform: translateY(-115vh) rotate(30deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .floater { display: none; } }
+  main { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+  footer { margin-top: 60px; font-size: 13px; color: #c77b95; }
+</style>
+</head>
+<body>
+<main>
+  <div class="from">A message from Han Na-yeon · The Memory of an Angel</div>
+  <h1 class="script">Vesly,<br>I love you ♥</h1>
+  <div class="heartline">💖💘💝💕💗💓💞</div>
+
+  <div class="letter">
+    <p>My dearest Vesly,</p>
+    <p>Of all the halls in all the worlds, my heart keeps wandering to yours.
+    You make ordinary days feel like festival nights and quiet moments feel like promises.
+    Every heart on this page is one I counted for you — and I ran out of page before I ran out of hearts.</p>
+    <p class="sig script">— forever yours, Na-yeon ♥</p>
+  </div>
+
+  <div class="question">
+    <h2 class="script">Do you love me back?</h2>
+    <div class="btnRow" id="row">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No</button>
+    </div>
+    <div id="answer"></div>
+  </div>
+</main>
+<footer>made with an irresponsible amount of hearts · Han Na-yeon is a fictional character (but the hearts are real)</footer>
+
+<script>
+  const HEARTS = ['💖','💘','💝','💕','💗','💓','💞','❤️','🩷'];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function floatHeart(x) {
+    const s = document.createElement('div');
+    s.className = 'floater';
+    s.textContent = HEARTS[(Math.random() * HEARTS.length) | 0];
+    s.style.left = (x ?? Math.random() * 100) + 'vw';
+    s.style.fontSize = 16 + Math.random() * 30 + 'px';
+    s.style.animationDuration = 6 + Math.random() * 7 + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 14000);
+  }
+  if (!reduced) setInterval(floatHeart, 450);
+
+  const no = document.getElementById('no');
+  const row = document.getElementById('row');
+  let dodges = 0;
+  function dodge() {
+    dodges++;
+    no.style.position = 'absolute';
+    no.style.left = Math.random() * 70 + '%';
+    no.style.top = (Math.random() * 120 - 30) + 'px';
+    if (dodges === 3) no.textContent = 'No?';
+    if (dodges === 6) no.textContent = 'wait—';
+    if (dodges >= 9) { no.textContent = 'okay fine, yes'; no.onmouseenter = null; no.onclick = sayYes; }
+  }
+  no.addEventListener('mouseenter', dodge);
+  no.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); }, { passive: false });
+
+  function sayYes() {
+    document.getElementById('answer').textContent = 'I knew it~ 💖 Na-yeon is very happy today.';
+    document.title = 'Na-yeon ♥ Vesly — it is mutual!';
+    if (!reduced) for (let i = 0; i < 40; i++) setTimeout(() => floatHeart(Math.random() * 100), i * 60);
+  }
+  document.getElementById('yes').addEventListener('click', sayYes);
+</script>
+</body>
+</html>
